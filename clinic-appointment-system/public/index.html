@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarePoint Clinic - Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <span class="float" style="top:8%;left:62%;font-size:5rem" aria-hidden="true">+</span>
+    <span class="float" style="top:68%;left:8%;font-size:3.5rem;animation-delay:-2s" aria-hidden="true">+</span>
+    <span class="float" style="top:82%;left:70%;font-size:6rem;animation-delay:-4s" aria-hidden="true">+</span>
+    <div class="brand"><span class="cross" aria-hidden="true">+</span> CarePoint Clinic</div>
+    <h1>Book your doctor in a minute.</h1>
+    <p>Pick a doctor, choose a free time slot and get your appointment confirmed. Need to change plans? Cancel anytime before the visit.</p>
+    <svg class="ecg" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 42H120L132 42L142 12L156 70L168 28L178 42H400"/></svg>
+    <div class="chips"><span>10 specialist doctors</span><span>Live slot booking</span><span>Free cancellation</span></div>
+    <div class="demo">
+      <b>Demo logins</b> (click to fill)
+      <div class="quick">
+        <button type="button" data-email="admin@clinic.com" data-pass="admin123">Admin</button>
+        <button type="button" data-email="ravi@clinic.com" data-pass="doctor123">Doctor</button>
+        <button type="button" data-email="patient@clinic.com" data-pass="patient123">Patient</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-box">
+    <div class="auth-card">
+      <h2>Welcome</h2>
+      <p class="muted small">Login to manage your appointments.</p>
+      <div class="switch" role="tablist">
+        <button id="showLogin" class="active" type="button">Login</button>
+        <button id="showRegister" type="button">Patient sign up</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+        <button class="btn block" type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" hidden novalidate>
+        <div class="field"><label for="rName">Full name</label><input id="rName" required></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" required></div>
+        <div class="field"><label for="rPhone">Phone (10 digits)</label><input id="rPhone" inputmode="numeric" maxlength="10"></div>
+        <div class="field"><label for="rPass">Password (min 6 characters)</label><input id="rPass" type="password" autocomplete="new-password" required></div>
+        <button class="btn block" type="submit">Create patient account</button>
+      </form>
+      <p class="small muted" style="margin-top:1rem">Doctors are added by the clinic admin.</p>
+    </div>
+  </section>
+</div>
+<script src="js/common.js"></script>
+<script>
+const home = { patient: '/patient.html', doctor: '/doctor.html', admin: '/admin.html' };
+const u = JSON.parse(localStorage.getItem('user') || 'null');
+if (localStorage.getItem('token') && u && home[u.role]) location.href = home[u.role];
+
+function swap(login) {
+  $('#loginForm').hidden = !login; $('#registerForm').hidden = login;
+  $('#showLogin').classList.toggle('active', login); $('#showRegister').classList.toggle('active', !login);
+}
+$('#showLogin').onclick = () => swap(true);
+$('#showRegister').onclick = () => swap(false);
+
+$$('.quick button').forEach((b) => b.addEventListener('click', () => {
+  swap(true); $('#lEmail').value = b.dataset.email; $('#lPass').value = b.dataset.pass; $('#loginForm button[type=submit]').focus();
+}));
+
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const r = await api('POST', '/api/auth/login', { email: $('#lEmail').value.trim(), password: $('#lPass').value });
+    localStorage.setItem('token', r.token);
+    localStorage.setItem('user', JSON.stringify(r.user));
+    location.href = home[r.user.role];
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('#registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await api('POST', '/api/auth/register', {
+      name: $('#rName').value, email: $('#rEmail').value.trim(), phone: $('#rPhone').value.trim(), password: $('#rPass').value
+    });
+    toast('Account created. Please login.');
+    $('#lEmail').value = $('#rEmail').value.trim();
+    $('#registerForm').reset(); swap(true); $('#lPass').focus();
+  } catch (err) { toast(err.message, 'err'); }
+});
+</script>
+</body>
+</html>

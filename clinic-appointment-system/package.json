@@ -1,0 +1,13 @@
+{
+  "name": "clinic-appointment-system",
+  "version": "1.0.0",
+  "description": "Clinic Appointment System with Patient, Doctor and Admin roles - slot booking and cancellations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarePoint Clinic - Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bar"></div>
+<main>
+  <section class="tab-panel" id="tab-dash">
+    <div class="stats">
+      <div class="stat"><b id="stDoctors">0</b><span>Doctors</span></div>
+      <div class="stat"><b id="stPatients">0</b><span>Patients</span></div>
+      <div class="stat blue"><b id="stBooked">0</b><span>Booked</span></div>
+      <div class="stat green"><b id="stDone">0</b><span>Completed</span></div>
+      <div class="stat red"><b id="stCancel">0</b><span>Cancelled</span></div>
+      <div class="stat"><b id="stToday">0</b><span>Today's visits</span></div>
+    </div>
+    <div class="panel">
+      <h2>Latest bookings</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+        <tbody id="recentBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-doctors" hidden>
+    <div class="panel">
+      <h2>Add a doctor</h2>
+      <form id="docForm">
+        <div class="row">
+          <div><label for="dName">Name</label><input id="dName" placeholder="Dr. Name" required></div>
+          <div><label for="dSpec">Specialization</label><input id="dSpec" placeholder="e.g. Pediatrician" required></div>
+          <div><label for="dFee">Fee (Rs.)</label><input id="dFee" type="number" min="0" value="400"></div>
+        </div>
+        <div class="row">
+          <div><label for="dHospital">Hospital name</label><input id="dHospital" placeholder="e.g. City General Hospital" required></div>
+          <div><label for="dAbout">Short description</label><input id="dAbout" maxlength="200" placeholder="What does this doctor treat?"></div>
+        </div>
+        <div class="row">
+          <div><label for="dEmail">Login email</label><input id="dEmail" type="email" required></div>
+          <div><label for="dPhone">Phone</label><input id="dPhone" inputmode="numeric" maxlength="10"></div>
+          <div><label for="dPass">Password (min 6)</label><input id="dPass" type="password" required></div>
+        </div>
+        <button class="btn" type="submit">Add doctor</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>All doctors</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Specialization</th><th>Hospital</th><th>Email</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="docBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-patients" hidden>
+    <div class="panel">
+      <h2>Patients</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="patBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-appts" hidden>
+    <div class="panel">
+      <h2>All appointments</h2>
+      <div class="row">
+        <div><label for="fStatus">Status</label>
+          <select id="fStatus"><option value="">All</option><option value="booked">Booked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+        <div><label for="fDoctor">Doctor</label><select id="fDoctor"><option value="">All doctors</option></select></div>
+        <div><label for="fDate">Date</label><input type="date" id="fDate"></div>
+        <div class="shrink"><button class="btn ghost" id="clearF" type="button">Clear</button></div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="allBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
