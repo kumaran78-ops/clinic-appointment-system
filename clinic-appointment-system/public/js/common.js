@@ -1,6 +1,7 @@
 /* Shared helpers used by every page */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const API_BASE_URL = 'https://clinic-appointment-system-rbua.onrender.com';
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 function esc(s) {
@@ -9,11 +10,32 @@ function esc(s) {
 
 async function api(method, url, body) {
   const headers = { 'Content-Type': 'application/json' };
-  if (localStorage.getItem('token')) headers.Authorization = 'Bearer ' + localStorage.getItem('token');
-  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+
+  if (localStorage.getItem('token')) {
+    headers.Authorization = 'Bearer ' + localStorage.getItem('token');
+  }
+
+  const fullUrl = url.startsWith('http')
+    ? url
+    : `${API_BASE_URL}${url}`;
+
+  const res = await fetch(fullUrl, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined
+  });
+
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401 && !url.startsWith('/api/auth/login')) { clearSession(); location.href = '/index.html'; }
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+
+  if (res.status === 401 && !url.startsWith('/api/auth/login')) {
+    clearSession();
+    location.href = '/index.html';
+  }
+
+  if (!res.ok) {
+    throw new Error(data.error || 'Something went wrong. Try again.');
+  }
+
   return data;
 }
 
