@@ -11,9 +11,8 @@ function esc(s) {
 async function api(method, url, body) {
   const headers = { 'Content-Type': 'application/json' };
 
-  if (localStorage.getItem('token')) {
-    headers.Authorization = 'Bearer ' + localStorage.getItem('token');
-  }
+  const token = localStorage.getItem('token');
+  if (token) headers.Authorization = 'Bearer ' + token;
 
   const fullUrl = url.startsWith('http')
     ? url
